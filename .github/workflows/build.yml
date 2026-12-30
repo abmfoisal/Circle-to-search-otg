@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o v2*.zip
+      - run: unzip -o v3*.zip
       - name: OCR data
         run: |
           mkdir -p CircleCopy/app/src/main/assets/tessdata
