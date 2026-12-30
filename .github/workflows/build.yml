@@ -1,0 +1,20 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: unzip -o CircleCopy*.zip
+      - name: OCR data
+        run: |
+          mkdir -p CircleCopy/app/src/main/assets/tessdata
+          cd CircleCopy/app/src/main/assets/tessdata
+          for l in ben eng; do curl -fLO https://github.com/tesseract-ocr/tessdata_fast/raw/main/$l.traineddata; done
+      - run: gradle -p CircleCopy assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: CircleCopy-apk, path: CircleCopy/app/build/outputs/apk/debug/app-debug.apk }
